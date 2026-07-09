@@ -271,7 +271,9 @@ class NativeBundle {
             ? 'libflutter_elinux_eglstream.so'
             : buildInfo!.targetBackendType == 'x11'
                 ? 'libflutter_elinux_x11.so'
-                : 'libflutter_elinux_wayland.so');
+                : buildInfo!.targetBackendType == 'offscreen'
+                    ? 'libflutter_elinux_offscreen.so'
+                    : 'libflutter_elinux_wayland.so');
     final Directory clientWrapperDir = commonDir.childDirectory('cpp_client_wrapper');
 
     final Directory pluginsDir = environment.buildDir.childDirectory('elinux_plugins');

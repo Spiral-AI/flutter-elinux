@@ -51,7 +51,7 @@ class BuildPackageCommand extends BuildSubCommand with ELinuxExtension, ELinuxRe
     argParser.addOption(
       'target-backend-type',
       defaultsTo: 'wayland',
-      allowed: <String>['wayland', 'gbm', 'eglstream', 'x11'],
+      allowed: <String>['wayland', 'gbm', 'eglstream', 'x11', 'offscreen'],
       help: 'Target backend type that the app will run on devices.',
     );
     argParser.addOption(
